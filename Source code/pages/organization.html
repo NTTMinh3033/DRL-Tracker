@@ -1,0 +1,6 @@
+<script type="module">
+    import { protectPage } from "../js/auth/authGuard.js";
+    import { ROLES } from "../js/auth/authConstants.js";
+    
+    protectPage(ROLES.ORGANIZATION);
+</script>
