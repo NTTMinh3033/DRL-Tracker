@@ -1,0 +1,407 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #222;
+}
+
+.activity-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #666;
+}
+
+.search-section {
+    margin-bottom: 16px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.filter-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.filter-section select {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.activity-section h2 {
+    margin-bottom: 16px;
+}
+
+#activityList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 700px) {
+    #activityList {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-section {
+        flex-direction: column;
+    }
+}
+
+.activity-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    transition: box-shadow 0.2s ease;
+}
+
+.activity-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.activity-card h3 {
+    margin-top: 0;
+}
+
+.activity-card p {
+    line-height: 1.5;
+}
+
+.activity-actions {
+    margin-top: 20px;
+}
+
+.btn-register {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-register:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.btn-register:not(:disabled) {
+    transition: background-color 0.2s ease;
+}
+
+.registration-count,
+.available-slots {
+    font-size: 14px;
+    color: #555;
+}
+
+.student-registration-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.student-registration-status.registered {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.student-registration-status.not-registered {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.activities-main {
+    min-height: 100vh;
+}
+
+.activities-intro {
+    margin-bottom: 24px;
+}
+
+.activities-intro h2 {
+    font-size: 21px;
+    color: #1d2b43;
+    margin-bottom: 8px;
+}
+
+.activities-intro p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8792a4;
+}
+
+.activity-filter-panel {
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.search-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #8995a7;
+    pointer-events: none;
+}
+
+#searchInput {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e1e6ee;
+    border-radius: 9px;
+    padding: 0 15px 0 43px;
+    font-size: 13px;
+    color: #26364f;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#searchInput:focus {
+    border-color: #80a4f5;
+    box-shadow: 0 0 0 3px rgba(50, 101, 213, 0.08);
+}
+
+#searchInput::placeholder {
+    color: #a1aab8;
+}
+
+.filter-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#organizationFilter,
+#criteriaFilter {
+    min-width: 180px;
+    height: 40px;
+    padding: 0 34px 0 12px;
+    border: 1px solid #e1e6ee;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #657287;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+#organizationFilter:focus,
+#criteriaFilter:focus {
+    border-color: #80a4f5;
+}
+
+.activities-section {
+    margin-bottom: 32px;
+}
+
+.activities-section .section-heading {
+    margin-bottom: 18px;
+}
+
+.activities-section .section-heading h2 {
+    font-size: 18px;
+    color: #1d2b43;
+    margin-bottom: 6px;
+}
+
+.activities-section .section-heading p {
+    color: #8792a4;
+    font-size: 12px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.activity-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 21px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.activity-card:hover {
+    transform: translateY(-2px);
+    border-color: #dbe5fa;
+    box-shadow: 0 6px 18px rgba(30, 50, 90, 0.04);
+}
+
+.activity-card h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #24344d;
+}
+
+.activity-card > p {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #7e8a9d;
+}
+
+.activity-card > p:nth-of-type(1) {
+    color: #748196;
+    margin-bottom: 2px;
+}
+
+.activity-info {
+    background: #f7f9fc;
+    border-radius: 9px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.activity-info p {
+    font-size: 11px;
+    color: #748196;
+    line-height: 1.5;
+}
+
+.registration-count {
+    font-weight: 600;
+    color: #50617c !important;
+}
+
+.available-slots {
+    color: #3265d5 !important;
+    font-weight: 600;
+}
+
+.student-registration-status {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px !important;
+    font-weight: 600;
+}
+
+.student-registration-status.registered {
+    color: #25845a !important;
+    background: #e7f7ef;
+}
+
+.student-registration-status.not-registered {
+    color: #758196 !important;
+    background: #f1f3f7;
+}
+
+.activity-status {
+    font-size: 10px !important;
+}
+
+.activity-actions {
+    display: flex;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+.btn-register {
+    width: 100%;
+    min-height: 40px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: #2459d3;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-register:hover:not(:disabled) {
+    background: #1948b5;
+    transform: translateY(-1px);
+}
+
+.btn-register:disabled {
+    background: #edf0f5;
+    color: #9ba5b4;
+    cursor: not-allowed;
+}
+
+.activity-grid .empty-state {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1px dashed #dce2eb;
+    border-radius: 12px;
+    color: #8792a4;
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .activity-filter-panel {
+        padding: 15px;
+    }
+
+    .filter-row {
+        flex-direction: column;
+    }
+
+    #organizationFilter,
+    #criteriaFilter {
+        width: 100%;
+    }
+
+    .activity-card {
+        padding: 17px;
+    }
+}
