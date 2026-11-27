@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <h2>DRL Tracker</h2>
+                    <span>Student Portal</span>
+                </div>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="./student.html" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="./activities.html" class="nav-link">
+                    <span class="nav-icon">⌕</span>
+                    Discover Activities
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Need help?</strong>
+                        <span>Contact your university</span>
+                    </div>
+                </div>
+
+                <a href="./login.html" class="nav-link logout-link">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+                <div>
+                    <p class="breadcrumb">Student Portal / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="student-profile">
+                    <div class="avatar">S</div>
+                    <div class="profile-info">
+                        <strong>Student</strong>
+                        <span>Student Account</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your activity summary</p>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon blue">▦</div>
+                            <span class="summary-tag">UC01</span>
+                        </div>
+                        <p class="summary-title">Registered Activities</p>
+                        <h3 id="registeredCount">0</h3>
+                        <p class="summary-description">
+                            Total activities you registered for
+                        </p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon green">◷</div>
+                            <span class="summary-tag">UC01</span>
+                        </div>
+                        <p class="summary-title">Upcoming Activities</p>
+                        <h3 id="upcomingCount">0</h3>
+                        <p class="summary-description">
+                            Activities that have not started
+                        </p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon purple">⌕</div>
+                            <span class="summary-tag">Explore</span>
+                        </div>
+                        <p class="summary-title">Available Activities</p>
+                        <h3 id="availableCount">0</h3>
+                        <p class="summary-description">
+                            Activities available to discover
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Upcoming Activities -->
+            <section class="upcoming-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Upcoming Activities</h2>
+                        <p>Activities you have registered for</p>
+                    </div>
+
+                    <a href="./activities.html" class="view-all-link">
+                        Discover more <span>→</span>
+                    </a>
+                </div>
+
+                <div id="upcomingActivities" class="upcoming-list">
+                    <!-- Rendered by studentDashboard.js -->
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · Student Portal</span>
+                <span>Track your activities. Make your experience count.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module" src="../js/student/studentDashboard.js"></script>
+</body>
+</html>

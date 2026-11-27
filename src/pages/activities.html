@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Activities | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/activity.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <h2>DRL Tracker</h2>
+                    <span>Student Portal</span>
+                </div>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="./student.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="./activities.html" class="nav-link active">
+                    <span class="nav-icon">⌕</span>
+                    Discover Activities
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Need help?</strong>
+                        <span>Contact your university</span>
+                    </div>
+                </div>
+
+                <a href="./login.html" class="nav-link logout-link">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content activities-main">
+
+            <header class="top-header">
+                <div>
+                    <p class="breadcrumb">
+                        Student Portal / Discover Activities
+                    </p>
+                    <h1>Discover Activities</h1>
+                </div>
+
+                <div class="student-profile">
+                    <div class="avatar">S</div>
+                    <div class="profile-info">
+                        <strong>Student</strong>
+                        <span>Student Account</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="activities-intro">
+                <div>
+                    <h2>Find your next experience</h2>
+                    <p>
+                        Explore university activities, join events and
+                        make your semester count.
+                    </p>
+                </div>
+            </section>
+
+            <section class="activity-filter-panel">
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search activities by name..."
+                    >
+                </div>
+
+                <div class="filter-row">
+                    <select id="organizationFilter">
+                        <option value="">All Organizations</option>
+                    </select>
+
+                    <select id="criteriaFilter">
+                        <option value="">All Criteria</option>
+                        <option value="ACADEMIC">Academic</option>
+                        <option value="VOLUNTEER">Volunteer</option>
+                        <option value="SPORTS">Sports</option>
+                        <option value="CULTURAL">Cultural</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="activities-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Available Activities</h2>
+                        <p>Browse activities and register to participate</p>
+                    </div>
+                </div>
+
+                <div id="activityList" class="activity-grid">
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · Student Portal</span>
+                <span>Track your activities. Make your experience count.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module" src="../js/student/activities.js"></script>
+</body>
+</html>
