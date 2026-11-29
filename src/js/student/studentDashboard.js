@@ -9,7 +9,8 @@ import {
 
 protectPage(ROLES.STUDENT);
 
-const DEFAULT_USER_ID = "STU001";
+const DEFAULT_USER_ID = "ST001";
+const EVIDENCE_STORAGE_KEY = "drl_evidences";
 const currentUser = getCurrentUser();
 
 function getCurrentUser() {
@@ -158,4 +159,182 @@ function updateSummary() {
     renderUpcomingActivities(upcomingActivities);
 }
 
+// =========================
+// UC02: EVIDENCE SUBMISSION & TRACKING
+// =========================
+
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function getAllEvidences() {
+    const raw = localStorage.getItem(EVIDENCE_STORAGE_KEY);
+    if (raw !== null) {
+        try {
+            return JSON.parse(raw);
+        } catch {
+            return [];
+        }
+    }
+    const initialSeed = [
+        {
+            id: "EVI001",
+            studentId: "ST001",
+            studentName: "Nguyen Van A",
+            activityId: "ACT001",
+            activityName: "Ngày hội hiến máu tình nguyện",
+            evidenceUrl: "https://drive.google.com/file/d/sample-blood-donation-cert",
+            note: "Giấy chứng nhận hiến máu tình nguyện đợt tháng 11",
+            submittedAt: "2026-11-28T09:15:00.000Z",
+            status: "PENDING",
+            reviewNote: ""
+        }
+    ];
+    localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(initialSeed));
+    return initialSeed;
+}
+
+function saveAllEvidences(list) {
+    localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(list));
+}
+
+function populateActivityDropdown() {
+    const selectEl = document.getElementById("evidenceActivitySelect");
+    if (!selectEl) return;
+
+    const allActivities = getAllActivities();
+    const registrations = getRegistrationsByUser(currentUser.id);
+    const registeredIds = new Set(registrations.map((r) => r.activityId));
+
+    const sorted = [...allActivities].sort((a, b) => {
+        const aReg = registeredIds.has(a.id) ? 0 : 1;
+        const bReg = registeredIds.has(b.id) ? 0 : 1;
+        return aReg - bReg;
+    });
+
+    selectEl.innerHTML = `<option value="">-- Choose an activity --</option>`;
+    sorted.forEach((act) => {
+        const option = document.createElement("option");
+        option.value = act.id;
+        const tag = registeredIds.has(act.id) ? " [Registered]" : "";
+        option.textContent = `${act.id} - ${act.name}${tag}`;
+        selectEl.appendChild(option);
+    });
+}
+
+function renderStudentEvidences() {
+    const tbody = document.getElementById("studentEvidenceTableBody");
+    if (!tbody) return;
+
+    const all = getAllEvidences();
+    const mine = all.filter((item) => item.studentId === currentUser.id);
+
+    if (mine.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center; color:#6b7280;">Bạn chưa nộp minh chứng nào.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = mine
+        .map((item) => {
+            let badgeClass = "ev-pending";
+            if (item.status === "APPROVED") badgeClass = "ev-approved";
+            if (item.status === "REJECTED") badgeClass = "ev-rejected";
+
+            const isUrl = /^https?:\/\//i.test(item.evidenceUrl);
+            const linkHtml = isUrl
+                ? `<a href="${escapeHtml(item.evidenceUrl)}" target="_blank" rel="noopener noreferrer" style="color:#2563eb; text-decoration:underline;">View Proof ↗</a>`
+                : `<span>📄 ${escapeHtml(item.evidenceUrl)}</span>`;
+
+            return `
+                <tr>
+                    <td><strong>${escapeHtml(item.id)}</strong></td>
+                    <td>${escapeHtml(item.activityName || item.activityId)}</td>
+                    <td>${linkHtml}</td>
+                    <td>${escapeHtml(item.note || "-")}</td>
+                    <td>${new Date(item.submittedAt).toLocaleString("vi-VN")}</td>
+                    <td><span class="ev-badge ${badgeClass}">${escapeHtml(item.status)}</span></td>
+                    <td>${escapeHtml(item.reviewNote || "Waiting for review")}</td>
+                </tr>
+            `;
+        })
+        .join("");
+}
+
+function initEvidenceForm() {
+    const form = document.getElementById("evidenceSubmitForm");
+    const fileInput = document.getElementById("evidenceFileInput");
+    const urlInput = document.getElementById("evidenceUrlInput");
+
+    fileInput?.addEventListener("change", () => {
+        if (fileInput.files && fileInput.files.length > 0 && !urlInput.value.trim()) {
+            urlInput.value = fileInput.files[0].name;
+        }
+    });
+
+    form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const activityId = document.getElementById("evidenceActivitySelect").value;
+        const evidenceUrl = urlInput.value.trim();
+        const note = document.getElementById("evidenceNoteInput").value.trim();
+
+        if (!activityId) {
+            alert("Vui lòng chọn hoạt động cần nộp minh chứng.");
+            return;
+        }
+
+        if (!evidenceUrl) {
+            alert("Vui lòng nhập link hoặc chọn file minh chứng.");
+            return;
+        }
+
+        const allEvidences = getAllEvidences();
+        const duplicate = allEvidences.find(
+            (item) =>
+                item.studentId === currentUser.id &&
+                item.activityId === activityId &&
+                (item.status === "PENDING" || item.status === "APPROVED")
+        );
+
+        if (duplicate) {
+            alert("Bạn đã nộp minh chứng cho hoạt động này rồi (đang chờ duyệt hoặc đã được duyệt).");
+            return;
+        }
+
+        const allActivities = getAllActivities();
+        const selectedAct = allActivities.find((a) => a.id === activityId);
+
+        const newEvidence = {
+            id: `EVI${String(Date.now()).slice(-4)}`,
+            studentId: currentUser.id,
+            studentName: currentUser.name,
+            activityId,
+            activityName: selectedAct ? selectedAct.name : activityId,
+            evidenceUrl,
+            note,
+            submittedAt: new Date().toISOString(),
+            status: "PENDING",
+            reviewNote: ""
+        };
+
+        allEvidences.unshift(newEvidence);
+        saveAllEvidences(allEvidences);
+
+        form.reset();
+        renderStudentEvidences();
+        alert("Nộp minh chứng thành công! Trạng thái hiện tại: PENDING.");
+    });
+}
+
 updateSummary();
+populateActivityDropdown();
+renderStudentEvidences();
+initEvidenceForm();
