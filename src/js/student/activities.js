@@ -104,11 +104,22 @@ export const activities = [
 // =========================
 
 export function getAllActivities() {
+    try {
+        const raw = localStorage.getItem("drl_org_activities");
+        if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                return parsed;
+            }
+        }
+    } catch {
+        // fallback về mock mặc định
+    }
     return activities;
 }
 
 export function getActivityById(id) {
-    return activities.find((activity) => activity.id === id) || null;
+    return getAllActivities().find((activity) => activity.id === id) || null;
 }
 
 function searchActivities(keyword) {
@@ -118,12 +129,12 @@ function searchActivities(keyword) {
         return getAllActivities();
     }
 
-    return activities.filter((activity) =>
+    return getAllActivities().filter((activity) =>
         activity.name.toLowerCase().includes(normalizedKeyword)
     );
 }
 
-const DEFAULT_USER_ID = "STU001";
+const DEFAULT_USER_ID = "ST001";
 
 function getCurrentUserId() {
     try {

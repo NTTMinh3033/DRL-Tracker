@@ -1,6 +1,389 @@
-<script type="module">
-    import { protectPage } from "../js/auth/authGuard.js";
-    import { ROLES } from "../js/auth/authConstants.js";
-    
-    protectPage(ROLES.ORGANIZATION);
-</script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Portal | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+    <style>
+        .org-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-secondary { background: #e5e7eb; color: #374151; }
+        .btn-success { background: #16a34a; color: #fff; padding: 6px 12px; font-size: 13px; }
+        .btn-danger { background: #dc2626; color: #fff; padding: 6px 12px; font-size: 13px; }
+        .btn-warning { background: #d97706; color: #fff; padding: 6px 12px; font-size: 13px; }
+        .btn-info { background: #0284c7; color: #fff; padding: 6px 12px; font-size: 13px; }
+
+        .data-table-wrapper {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table th,
+        .data-table td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+        .data-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-open, .badge-approved { background: #dcfce7; color: #166534; }
+        .badge-closed, .badge-rejected { background: #fee2e2; color: #991b1b; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .action-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .filter-bar select {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <h2>DRL Tracker</h2>
+                    <span>Organization Portal</span>
+                </div>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="#overviewSection" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </a>
+                <a href="#activitySection" class="nav-link">
+                    <span class="nav-icon">☰</span>
+                    Manage Activities
+                </a>
+                <a href="#evidenceSection" class="nav-link">
+                    <span class="nav-icon">✓</span>
+                    Review Evidence
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Organization Role</strong>
+                        <span>Manage events & proofs</span>
+                    </div>
+                </div>
+
+                <a href="./login.html" id="logoutLink" class="nav-link logout-link">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <p class="breadcrumb">Organization Portal / Management</p>
+                    <h1>Organization Dashboard</h1>
+                </div>
+
+                <div class="student-profile">
+                    <div class="avatar" id="orgAvatar">O</div>
+                    <div class="profile-info">
+                        <strong id="orgName">Student Organization</strong>
+                        <span>Organization Account</span>
+                    </div>
+                </div>
+            </header>
+
+            <section id="overviewSection" class="summary-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Activity and evidence review summary</p>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon blue">☰</div>
+                            <span class="summary-tag">Activities</span>
+                        </div>
+                        <p class="summary-title">Total Activities</p>
+                        <h3 id="totalActivitiesCount">0</h3>
+                        <p class="summary-description">Managed in the system</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon green">●</div>
+                            <span class="summary-tag">OPEN</span>
+                        </div>
+                        <p class="summary-title">Open Activities</p>
+                        <h3 id="openActivitiesCount">0</h3>
+                        <p class="summary-description">Currently open for registration</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-top">
+                            <div class="summary-icon purple">◷</div>
+                            <span class="summary-tag">UC02</span>
+                        </div>
+                        <p class="summary-title">Pending Evidences</p>
+                        <h3 id="pendingEvidenceCount">0</h3>
+                        <p class="summary-description">Waiting for organization review</p>
+                    </article>
+                </div>
+            </section>
+
+            <div class="org-grid">
+                <section id="activitySection" class="panel-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="activityFormTitle">Create New Activity</h2>
+                            <p>Create, update, close, or remove extracurricular activities</p>
+                        </div>
+                    </div>
+
+                    <form id="orgActivityForm">
+                        <input type="hidden" id="editingActivityId" value="">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="actName">Activity Name *</label>
+                                <input type="text" id="actName" placeholder="VD: Chiến dịch Mùa hè xanh" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actOrganization">Organization *</label>
+                                <input type="text" id="actOrganization" value="Đoàn Hội Sinh viên" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actCriteria">Criteria *</label>
+                                <select id="actCriteria" required>
+                                    <option value="VOLUNTEER">VOLUNTEER</option>
+                                    <option value="ACADEMIC">ACADEMIC</option>
+                                    <option value="SPORTS">SPORTS</option>
+                                    <option value="CULTURAL">CULTURAL</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actLocation">Location *</label>
+                                <input type="text" id="actLocation" placeholder="VD: HCMUS - Campus 1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actStartTime">Start Time *</label>
+                                <input type="datetime-local" id="actStartTime" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actEndTime">End Time *</label>
+                                <input type="datetime-local" id="actEndTime" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actDeadline">Registration Deadline *</label>
+                                <input type="datetime-local" id="actDeadline" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actCapacity">Capacity *</label>
+                                <input type="number" id="actCapacity" min="1" value="50" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="actDescription">Description</label>
+                                <textarea id="actDescription" placeholder="Mô tả chi tiết nội dung hoạt động..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="submit" id="saveActivityBtn" class="btn btn-primary">Create Activity</button>
+                            <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+                        </div>
+                    </form>
+
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Activity Name</th>
+                                    <th>Organization</th>
+                                    <th>Schedule & Location</th>
+                                    <th>Slots</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orgActivityTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="evidenceSection" class="panel-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Evidence Review</h2>
+                            <p>Verify submitted participation proofs from students</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <label for="evidenceStatusFilter"><strong>Filter by Status:</strong></label>
+                        <select id="evidenceStatusFilter">
+                            <option value="ALL">All Statuses</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="APPROVED">APPROVED</option>
+                            <option value="REJECTED">REJECTED</option>
+                        </select>
+                    </div>
+
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Evidence ID</th>
+                                    <th>Student</th>
+                                    <th>Activity</th>
+                                    <th>Proof / Link & Note</th>
+                                    <th>Submitted At</th>
+                                    <th>Status & Feedback</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orgEvidenceTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · Organization Portal</span>
+                <span>Manage activities and review student evidence.</span>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage } from "../js/auth/authGuard.js";
+        import { ROLES } from "../js/auth/authConstants.js";
+        import { initOrganizationActivities } from "../js/organization/activity.js";
+        import { initOrganizationEvidence } from "../js/organization/evidence.js";
+
+        protectPage(ROLES.ORGANIZATION);
+
+        try {
+            const raw = localStorage.getItem("currentUser") || sessionStorage.getItem("currentUser");
+            if (raw) {
+                const user = JSON.parse(raw);
+                const name = user.name || "Student Organization";
+                document.getElementById("orgName").textContent = name;
+                document.getElementById("orgAvatar").textContent = name.trim().charAt(0).toUpperCase();
+            }
+        } catch (e) {
+            console.error(e);
+        }
+
+        document.getElementById("logoutLink")?.addEventListener("click", () => {
+            localStorage.removeItem("currentUser");
+            sessionStorage.removeItem("currentUser");
+        });
+
+        initOrganizationActivities();
+        initOrganizationEvidence();
+    </script>
+</body>
+</html>

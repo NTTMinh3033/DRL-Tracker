@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard | DRL Tracker</title>
     <link rel="stylesheet" href="../css/student.css">
+    <style>
+        .evidence-section {
+            margin-top: 28px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .evidence-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .ev-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .ev-field.full {
+            grid-column: 1 / -1;
+        }
+        .ev-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        .ev-field input,
+        .ev-field select,
+        .ev-field textarea {
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .btn-submit-ev {
+            margin-top: 14px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-submit-ev:hover {
+            opacity: 0.92;
+        }
+        .ev-table-wrap {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .ev-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .ev-table th,
+        .ev-table td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .ev-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .ev-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .ev-pending { background: #fef3c7; color: #92400e; }
+        .ev-approved { background: #dcfce7; color: #166534; }
+        .ev-rejected { background: #fee2e2; color: #991b1b; }
+    </style>
 </head>
 <body>
     <div class="dashboard-layout">
@@ -31,6 +111,11 @@
                 <a href="./activities.html" class="nav-link">
                     <span class="nav-icon">⌕</span>
                     Discover Activities
+                </a>
+
+                <a href="#evidenceSection" class="nav-link">
+                    <span class="nav-icon">✓</span>
+                    Submit Evidence
                 </a>
             </nav>
 
@@ -132,8 +217,61 @@
                     </a>
                 </div>
 
-                <div id="upcomingActivities" class="upcoming-list">
-                    <!-- Rendered by studentDashboard.js -->
+                <div id="upcomingActivities" class="upcoming-list"></div>
+            </section>
+
+            <!-- Evidence Submission & Tracking (UC02) -->
+            <section id="evidenceSection" class="evidence-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Evidence Submission & Tracking (UC02)</h2>
+                        <p>Submit participation proof and track approval status</p>
+                    </div>
+                </div>
+
+                <form id="evidenceSubmitForm">
+                    <div class="evidence-form-grid">
+                        <div class="ev-field">
+                            <label for="evidenceActivitySelect">Select Activity *</label>
+                            <select id="evidenceActivitySelect" required>
+                                <option value="">-- Choose an activity --</option>
+                            </select>
+                        </div>
+
+                        <div class="ev-field">
+                            <label for="evidenceUrlInput">Evidence Link (Google Drive / URL) *</label>
+                            <input type="text" id="evidenceUrlInput" placeholder="https://drive.google.com/..." required>
+                        </div>
+
+                        <div class="ev-field">
+                            <label for="evidenceFileInput">Or Attach Proof File (Optional)</label>
+                            <input type="file" id="evidenceFileInput" accept="image/*,.pdf,.doc,.docx">
+                        </div>
+
+                        <div class="ev-field full">
+                            <label for="evidenceNoteInput">Description / Note</label>
+                            <textarea id="evidenceNoteInput" rows="2" placeholder="Nhập mô tả minh chứng (VD: Ảnh check-in tại hội trường)..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-ev">Submit Evidence</button>
+                </form>
+
+                <div class="ev-table-wrap">
+                    <table class="ev-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Activity</th>
+                                <th>Proof / Link</th>
+                                <th>Note</th>
+                                <th>Submitted At</th>
+                                <th>Status</th>
+                                <th>Organization Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentEvidenceTableBody"></tbody>
+                    </table>
                 </div>
             </section>
 
