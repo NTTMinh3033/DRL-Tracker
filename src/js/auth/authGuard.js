@@ -4,8 +4,8 @@ import { ROLES } from "./authConstants.js";
 const roleRoutes = {
     STUDENT: "./student.html",
     ORGANIZATION: "./organization.html",
-    FACULTY_OFFICER: "./faculty.html",
-    UNIVERSITY_OFFICER: "./university.html",
+    FACULTY_OFFICER: "./faculty_officer.html",
+    UNIVERSITY_OFFICER: "./university_officer.html",
     ADMIN: "./admin.html",
 };
 

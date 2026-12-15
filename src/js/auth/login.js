@@ -6,8 +6,8 @@ const errorMessage = document.getElementById("errorMessage");
 const roleRoutes = {
     STUDENT: "../pages/student.html",
     ORGANIZATION: "../pages/organization.html",
-    FACULTY_OFFICER: "../pages/faculty.html",
-    UNIVERSITY_OFFICER: "../pages/university.html",
+    FACULTY_OFFICER: "../pages/faculty_officer.html",
+    UNIVERSITY_OFFICER: "../pages/university_officer.html",
     ADMIN: "../pages/admin.html",
 };
 

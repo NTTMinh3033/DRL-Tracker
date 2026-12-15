@@ -26,7 +26,7 @@ export function registerActivity(userId, activityId) {
         return { success: false, message: "Activity not found." };
     }
 
-    if (activity.status !== "OPEN") {
+    if (activity.status !== "OPEN" && activity.status !== "Approved") {
         return { success: false, message: "Activity is not open for registration." };
     }
 

@@ -1,5 +1,6 @@
 import { getAllActivities as getDefaultActivities } from "../student/activities.js";
 import { getRegistrationsByActivity } from "../student/registration.js";
+import { getActivities, saveActivities } from "../share/storage.js";
 
 export const ORG_ACTIVITIES_KEY = "drl_org_activities";
 
@@ -25,15 +26,27 @@ export function getManagedActivities() {
     return seeded;
 }
 
-function saveManagedActivities(list) {
+function saveManagedActivities(list, removedIds = []) {
     localStorage.setItem(ORG_ACTIVITIES_KEY, JSON.stringify(list));
+    const approvalQueue = getActivities();
+    list.forEach((activity) => {
+        const index = approvalQueue.findIndex((item) => item.id === activity.id);
+        if (index !== -1) {
+            approvalQueue[index] = { ...approvalQueue[index], ...activity };
+        } else if (activity.status === "Pending Approval") {
+            approvalQueue.push({ ...activity });
+        }
+    });
+    const removed = new Set(removedIds);
+    const remainingActivities = approvalQueue.filter((activity) => !removed.has(activity.id));
+    saveActivities(remainingActivities);
 }
 
 function updateActivityCounters(list) {
     const totalEl = document.getElementById("totalActivitiesCount");
     const openEl = document.getElementById("openActivitiesCount");
     if (totalEl) totalEl.textContent = list.length;
-    if (openEl) openEl.textContent = list.filter((a) => a.status === "OPEN").length;
+    if (openEl) openEl.textContent = list.filter((a) => a.status === "OPEN" || a.status === "Approved").length;
 }
 
 function renderActivityTable() {
@@ -54,9 +67,10 @@ function renderActivityTable() {
 
     tbody.innerHTML = list
         .map((act) => {
-            const isOpen = act.status === "OPEN";
+            const isOpen = act.status === "OPEN" || act.status === "Approved";
             const statusClass = isOpen ? "badge-open" : "badge-closed";
             const toggleLabel = isOpen ? "Close" : "Reopen";
+            const canToggle = isOpen || act.status === "CLOSED";
             const totalRegistered =
                 (act.registeredCount ?? 0) + getRegistrationsByActivity(act.id).length;
 
@@ -80,7 +94,7 @@ function renderActivityTable() {
                     <td>
                         <div class="action-group">
                             <button type="button" class="btn btn-info" data-action="edit" data-id="${escapeHtml(act.id)}">Edit</button>
-                            <button type="button" class="btn btn-warning" data-action="toggle" data-id="${escapeHtml(act.id)}">${toggleLabel}</button>
+                            <button type="button" class="btn btn-warning" data-action="toggle" data-id="${escapeHtml(act.id)}" ${canToggle ? "" : "disabled"}>${canToggle ? toggleLabel : "Awaiting approval"}</button>
                             <button type="button" class="btn btn-danger" data-action="delete" data-id="${escapeHtml(act.id)}">Delete</button>
                         </div>
                     </td>
@@ -106,6 +120,7 @@ function startEditActivity(id) {
     document.getElementById("editingActivityId").value = act.id;
     document.getElementById("actName").value = act.name;
     document.getElementById("actOrganization").value = act.organization;
+    document.getElementById("actLevel").value = act.approvalLevel || "FACULTY";
     document.getElementById("actCriteria").value = (act.criteria && act.criteria[0]) || "VOLUNTEER";
     document.getElementById("actLocation").value = act.location;
     document.getElementById("actStartTime").value = (act.startTime || "").slice(0, 16);
@@ -138,6 +153,7 @@ export function initOrganizationActivities() {
         const registrationDeadline = document.getElementById("actDeadline").value;
         const capacity = parseInt(document.getElementById("actCapacity").value, 10);
         const description = document.getElementById("actDescription").value.trim();
+        const approvalLevel = document.getElementById("actLevel").value;
 
         if (!name || !organization || !location || !startTime || !endTime || !registrationDeadline) {
             alert("Vui lòng điền đầy đủ các trường bắt buộc.");
@@ -171,8 +187,14 @@ export function initOrganizationActivities() {
                     capacity,
                     description
                 };
+                list[index].facultyId = approvalLevel === "FACULTY" ? "FAC-CS" : undefined;
+                list[index].facultyName = approvalLevel === "FACULTY" ? "Khoa Công nghệ thông tin" : undefined;
+                list[index].status = "Pending Approval";
+                list[index].approvalLevel = approvalLevel;
                 saveManagedActivities(list);
-                alert("Cập nhật hoạt động thành công!");
+                alert(list[index].status === "Pending Approval"
+                    ? "Cập nhật hoạt động thành công. Hoạt động đã được gửi để duyệt."
+                    : "Cập nhật hoạt động thành công!");
             }
         } else {
             const newActivity = {
@@ -187,11 +209,14 @@ export function initOrganizationActivities() {
                 capacity,
                 registeredCount: 0,
                 registrationDeadline: `${registrationDeadline}:00`,
-                status: "OPEN"
+                status: "Pending Approval",
+                approvalLevel,
+                facultyId: approvalLevel === "FACULTY" ? "FAC-CS" : undefined,
+                facultyName: approvalLevel === "FACULTY" ? "Khoa Công nghệ thông tin" : undefined
             };
             list.unshift(newActivity);
             saveManagedActivities(list);
-            alert("Tạo hoạt động mới thành công!");
+            alert("Tạo hoạt động mới thành công. Hoạt động đang chờ Assessment Officer duyệt.");
         }
 
         resetForm();
@@ -212,14 +237,16 @@ export function initOrganizationActivities() {
         } else if (action === "toggle") {
             const target = list.find((item) => item.id === id);
             if (target) {
-                target.status = target.status === "OPEN" ? "CLOSED" : "OPEN";
+                target.status = target.status === "OPEN" || target.status === "Approved"
+                    ? "CLOSED"
+                    : "OPEN";
                 saveManagedActivities(list);
                 renderActivityTable();
             }
         } else if (action === "delete") {
             if (!confirm(`Bạn có chắc muốn xóa hoạt động ${id}?`)) return;
             const filtered = list.filter((item) => item.id !== id);
-            saveManagedActivities(filtered);
+            saveManagedActivities(filtered, [id]);
             renderActivityTable();
         }
     });

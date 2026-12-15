@@ -21,6 +21,7 @@ export const mockAccounts = [
     password: "123456",
     name: "Faculty Officer",
     role: ROLES.FACULTY_OFFICER,
+    facultyId: "FAC-CS",
   },
   {
     id: "UO001",

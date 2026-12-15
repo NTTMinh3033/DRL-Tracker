@@ -1,6 +1,124 @@
-<script type="module">
-    import { protectPage } from "../js/auth/authGuard.js";
-    import { ROLES } from "../js/auth/authConstants.js";
-    
-    protectPage(ROLES.FACULTY_OFFICER);
-</script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Assessment | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/officer.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div><h2>DRL Tracker</h2><span>Faculty Assessment</span></div>
+            </div>
+            <p class="nav-label">MENU</p>
+            <nav class="sidebar-nav">
+                <a href="#overviewSection" class="nav-link active"><span class="nav-icon">▦</span>Overview</a>
+                <a href="#activitySection" class="nav-link"><span class="nav-icon">☰</span>Review Activities</a>
+                <a href="#exceptionalSection" class="nav-link"><span class="nav-icon">✓</span>Exceptional Records</a>
+                <a href="#assessmentSection" class="nav-link"><span class="nav-icon">◷</span>Faculty Assessment</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div><strong>Faculty Officer</strong><span>Review and recommend scores</span></div>
+                </div>
+                <a href="./login.html" id="logoutLink" class="nav-link logout-link"><span class="nav-icon">↪</span>Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <p class="breadcrumb">Assessment Officer / Faculty</p>
+                    <h1>Faculty Assessment Dashboard</h1>
+                </div>
+                <div class="student-profile">
+                    <div class="avatar" id="officerAvatar">F</div>
+                    <div class="profile-info"><strong id="officerName">Faculty Officer</strong><span id="facultyName">Faculty Assessment Officer</span></div>
+                </div>
+            </header>
+
+            <div id="officerAlert" class="officer-alert" role="alert"></div>
+
+            <section id="overviewSection" class="summary-section officer-summary">
+                <div class="section-heading">
+                    <div><h2>Overview</h2><p>Faculty-level activity and score review</p></div>
+                </div>
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon blue">☰</div><span class="summary-tag">UC13</span></div>
+                        <p class="summary-title">Activities Awaiting Review</p><h3 id="pendingActivityCount">0</h3>
+                        <p class="summary-description">Faculty activities requiring approval</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon purple">✓</div><span class="summary-tag">UC11</span></div>
+                        <p class="summary-title">Exceptional Records Pending</p><h3 id="pendingExceptionalCount">0</h3>
+                        <p class="summary-description">Student evidence awaiting verification</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon green">◷</div><span class="summary-tag">UC12</span></div>
+                        <p class="summary-title">Students in Assessment</p><h3 id="studentScoreCount">0</h3>
+                        <p class="summary-description">Students in the selected semester</p>
+                    </article>
+                </div>
+            </section>
+
+            <div class="officer-grid">
+                <section id="activitySection" class="officer-panel">
+                    <div class="section-heading">
+                        <div><h2>Review &amp; Approve Faculty Activities (UC13)</h2><p>Approve activities managed at your faculty, or return them as Draft with a reason.</p></div>
+                    </div>
+                    <div class="officer-table-wrap">
+                        <table class="officer-table">
+                            <thead><tr><th>Activity</th><th>Organization &amp; Scope</th><th>Schedule / Location</th><th>Criteria</th><th>Status</th><th>Decision</th></tr></thead>
+                            <tbody id="facultyActivityBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="exceptionalSection" class="officer-panel">
+                    <div class="section-heading">
+                        <div><h2>Verify Exceptional Activities (UC11)</h2><p>Review evidence, assign a criterion and points, request more evidence, or reject with a reason.</p></div>
+                    </div>
+                    <div class="officer-table-wrap">
+                        <table class="officer-table">
+                            <thead><tr><th>Student / Activity</th><th>Evidence</th><th>Criterion &amp; Points</th><th>Reason / Request</th><th>Status</th><th>Decision</th></tr></thead>
+                            <tbody id="exceptionalActivityBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="assessmentSection" class="officer-panel">
+                    <div class="section-heading">
+                        <div><h2>Faculty Assessment Results (UC12)</h2><p>Review predicted scores and propose faculty results for university approval.</p></div>
+                    </div>
+                    <div class="officer-filter">
+                        <label for="facultySemesterSelect">Semester</label>
+                        <select id="facultySemesterSelect" class="officer-select"></select>
+                    </div>
+                    <div id="facultyProposalState" class="officer-note"></div>
+                    <div class="officer-table-wrap">
+                        <table class="officer-table">
+                            <thead><tr><th>Student</th><th>Criteria Breakdown</th><th>Predicted Score</th><th>Proposed Score</th><th>Adjustment Reason (required if changed)</th><th>Action</th></tr></thead>
+                            <tbody id="facultyScoreBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="officer-actions" style="margin-top:16px;">
+                        <button type="button" class="officer-button primary" id="proposeResultsButton">Propose Results</button>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · Faculty Assessment</span>
+                <span>Review faculty activities, exceptional records, and assessment results.</span>
+            </footer>
+        </main>
+    </div>
+    <script type="module" src="../js/officer/facultyOfficer.js"></script>
+</body>
+</html>
