@@ -22,6 +22,7 @@ export const authService = {
             username: user.username,
             name: user.name,
             role: user.role,
+            facultyId: user.facultyId,
         };
 
         sessionStorage.setItem(

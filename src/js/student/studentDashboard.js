@@ -140,7 +140,7 @@ function updateSummary() {
         const currentCount = getRegistrationCount(activity.id);
 
         return (
-            activity.status === "OPEN" &&
+            (activity.status === "OPEN" || activity.status === "Approved") &&
             new Date(activity.registrationDeadline) > now &&
             currentCount < activity.capacity
         );

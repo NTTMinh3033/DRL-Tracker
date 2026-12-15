@@ -124,12 +124,15 @@ export function getActivityById(id) {
 
 function searchActivities(keyword) {
     const normalizedKeyword = keyword.trim().toLowerCase();
+    const publishedActivities = getAllActivities().filter((activity) =>
+        ["OPEN", "CLOSED", "Approved"].includes(activity.status)
+    );
 
     if (!normalizedKeyword) {
-        return getAllActivities();
+        return publishedActivities;
     }
 
-    return getAllActivities().filter((activity) =>
+    return publishedActivities.filter((activity) =>
         activity.name.toLowerCase().includes(normalizedKeyword)
     );
 }
@@ -183,7 +186,7 @@ function renderActivities(activityData) {
             );
 
             const canRegister =
-                activity.status === "OPEN" &&
+                (activity.status === "OPEN" || activity.status === "Approved") &&
                 !isFull &&
                 !isExpired &&
                 !alreadyRegistered;
@@ -191,7 +194,7 @@ function renderActivities(activityData) {
             let buttonLabel = "Register";
 
             if (alreadyRegistered) buttonLabel = "Cancel Registration";
-            else if (activity.status !== "OPEN") buttonLabel = "Closed";
+            else if (activity.status !== "OPEN" && activity.status !== "Approved") buttonLabel = "Closed";
             else if (isExpired) buttonLabel = "Expired";
             else if (isFull) buttonLabel = "Full";
 

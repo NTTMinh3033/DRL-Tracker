@@ -1,6 +1,115 @@
-<script type="module">
-    import { protectPage } from "../js/auth/authGuard.js";
-    import { ROLES } from "../js/auth/authConstants.js";
-    
-    protectPage(ROLES.UNIVERSITY_OFFICER);
-</script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Assessment | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/officer.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div><h2>DRL Tracker</h2><span>University Assessment</span></div>
+            </div>
+            <p class="nav-label">MENU</p>
+            <nav class="sidebar-nav">
+                <a href="#overviewSection" class="nav-link active"><span class="nav-icon">▦</span>Overview</a>
+                <a href="#activitySection" class="nav-link"><span class="nav-icon">☰</span>Review Activities</a>
+                <a href="#proposalSection" class="nav-link"><span class="nav-icon">◷</span>Faculty Proposals</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div><strong>University Officer</strong><span>Finalize official scores</span></div>
+                </div>
+                <a href="./login.html" id="logoutLink" class="nav-link logout-link"><span class="nav-icon">↪</span>Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <p class="breadcrumb">Assessment Officer / University</p>
+                    <h1>University Assessment Dashboard</h1>
+                </div>
+                <div class="student-profile">
+                    <div class="avatar" id="officerAvatar">U</div>
+                    <div class="profile-info"><strong id="officerName">University Officer</strong><span>University Assessment Officer</span></div>
+                </div>
+            </header>
+
+            <div id="officerAlert" class="officer-alert" role="alert"></div>
+
+            <section id="overviewSection" class="summary-section officer-summary">
+                <div class="section-heading">
+                    <div><h2>Overview</h2><p>University-level approval and official score finalization</p></div>
+                </div>
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon blue">☰</div><span class="summary-tag">UC13</span></div>
+                        <p class="summary-title">University Activities Awaiting Review</p><h3 id="pendingActivityCount">0</h3>
+                        <p class="summary-description">University-wide activities requiring approval</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon purple">◷</div><span class="summary-tag">UC16</span></div>
+                        <p class="summary-title">Faculty Proposals Awaiting Review</p><h3 id="pendingProposalCount">0</h3>
+                        <p class="summary-description">Faculty recommendations awaiting a decision</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card-top"><div class="summary-icon green">✓</div><span class="summary-tag">Official</span></div>
+                        <p class="summary-title">Locked Semesters</p><h3 id="lockedSemesterCount">0</h3>
+                        <p class="summary-description">Semesters with finalized official scores</p>
+                    </article>
+                </div>
+            </section>
+
+            <div class="officer-grid">
+                <section id="activitySection" class="officer-panel">
+                    <div class="section-heading">
+                        <div><h2>Review &amp; Approve University Activities (UC13)</h2><p>Only university-level activities appear here. Rejections return activities to Draft and require a reason.</p></div>
+                    </div>
+                    <div class="officer-table-wrap">
+                        <table class="officer-table">
+                            <thead><tr><th>Activity</th><th>Organization / Scope</th><th>Schedule / Location</th><th>Criteria</th><th>Status</th><th>Decision</th></tr></thead>
+                            <tbody id="universityActivityBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="proposalSection" class="officer-panel">
+                    <div class="section-heading">
+                        <div><h2>Review Faculty Proposals &amp; Finalize Official Scores (UC16)</h2><p>Review recommendations by semester, adjust with a reason, return to Faculty, or approve and lock official scores.</p></div>
+                    </div>
+                    <div class="officer-filter">
+                        <label for="universitySemesterSelect">Semester</label>
+                        <select id="universitySemesterSelect" class="officer-select"></select>
+                        <label for="proposalSelect">Faculty proposal</label>
+                        <select id="proposalSelect" class="officer-select"></select>
+                    </div>
+                    <div id="proposalStatusNote" class="officer-note"></div>
+                    <div class="officer-table-wrap">
+                        <table class="officer-table">
+                            <thead><tr><th>Student</th><th>Predicted Score</th><th>Proposed / Official Score</th><th>Adjustment Reason (required if changed)</th><th>Action</th></tr></thead>
+                            <tbody id="universityProposalBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="officer-actions" style="margin-top:16px;">
+                        <input id="returnProposalReason" class="officer-input" type="text" aria-label="Reason for returning proposal" placeholder="Reason required to return to Faculty">
+                        <button type="button" class="officer-button warning" id="returnProposalButton">Return to Faculty</button>
+                        <button type="button" class="officer-button success" id="approveOfficialScoresButton">Approve Official Score</button>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · University Assessment</span>
+                <span>Review faculty proposals and finalize official scores.</span>
+            </footer>
+        </main>
+    </div>
+    <script type="module" src="../js/officer/universityOfficer.js"></script>
+</body>
+</html>
