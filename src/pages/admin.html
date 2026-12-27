@@ -1,6 +1,671 @@
-<script type="module">
-    import { protectPage } from "../js/auth/authGuard.js";
-    import { ROLES } from "../js/auth/authConstants.js";
-    
-    protectPage(ROLES.ADMIN);
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DRL Tracker</title>
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <h2>DRL Tracker</h2>
+                    <span>Admin Portal</span>
+                </div>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="admin.html#audit" class="nav-link active" data-view="audit">
+                    <span class="nav-icon">▦</span>
+                    System Audit Trail
+                </a>
+
+                <a href="admin.html#regulations" class="nav-link" data-view="regulations">
+                    <span class="nav-icon">⚙</span>
+                    Regulations
+                </a>
+
+                <a href="admin.html#accounts" class="nav-link" data-view="accounts">
+                    <span class="nav-icon">👥</span>
+                    Accounts
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Admin Guide</strong>
+                        <span>System management</span>
+                    </div>
+                </div>
+
+                <a href="./login.html" class="nav-link logout-link">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Audit log - UC10 -->
+            <div id="auditView">
+
+                <!-- Header -->
+                <header class="top-header">
+                    <div>
+                        <p class="breadcrumb">Admin Portal / System Audit Trail</p>
+                        <h1>System Audit Trail</h1>
+                    </div>
+
+                    <div class="student-profile">
+                        <div class="avatar">A</div>
+                        <div class="profile-info">
+                            <strong>Admin</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Summary Cards -->
+                <section class="summary-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Overview</h2>
+                            <p>Review and audit system activities</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-grid">
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon blue">▦</div>
+                                <span class="summary-tag">UC10</span>
+                            </div>
+                            <p class="summary-title">Total Log Entries</p>
+                            <h3 id="logCount">0</h3>
+                            <p class="summary-description">
+                                Matching audit records currently displayed
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Filter Panel -->
+                <section class="activity-filter-panel">
+                    <div class="search-wrapper">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="text"
+                            id="userIdFilter"
+                            placeholder="Enter User ID..."
+                        >
+                    </div>
+
+                    <div class="filter-row">
+                        <select id="actionFilter">
+                            <option value="">All Actions</option>
+                        </select>
+
+                        <input type="date" id="dateFromFilter" aria-label="From Date">
+                        <input type="date" id="dateToFilter" aria-label="To Date">
+
+                        <button type="button" id="applyFilterBtn" class="btn-submit-ev">
+                            Apply Filters
+                        </button>
+
+                        <button type="button" id="resetFilterBtn" class="btn-secondary">
+                            Reset
+                        </button>
+
+                        <button type="button" id="exportBtn" class="btn-secondary">
+                            Export CSV
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Audit Table Card -->
+                <section class="evidence-card">
+                    <h3>Audit Logs</h3>
+                    <p class="evidence-card-desc">
+                        Chronological log of critical system actions.
+                    </p>
+
+                    <div class="ev-table-wrap">
+                        <table class="ev-table audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Actor</th>
+                                    <th>Action</th>
+                                    <th>Entity Type</th>
+                                    <th>Entity ID</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="auditLogBody"></tbody>
+                        </table>
+
+                        <p id="emptyState" hidden>No audit logs found.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Regulations View - UC14 -->
+            <div id="regulationsView" hidden>
+
+                <header class="top-header">
+                    <div>
+                        <p class="breadcrumb">Admin Portal / Regulations</p>
+                        <h1>Training Point Regulations</h1>
+                    </div>
+
+                    <div class="student-profile">
+                        <div class="avatar">A</div>
+                        <div class="profile-info">
+                            <strong>Admin</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="summary-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Regulations Overview</h2>
+                            <p>Manage training point regulations by academic year and semester.</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-grid">
+                        <article class="summary-card">
+                            <p class="summary-title">Total Regulations</p>
+                            <h3 id="totalRegulations">0</h3>
+                        </article>
+
+                        <article class="summary-card">
+                            <p class="summary-title">Active Regulations</p>
+                            <h3 id="activeRegulations">0</h3>
+                        </article>
+
+                        <article class="summary-card">
+                            <p class="summary-title">Draft Regulations</p>
+                            <h3 id="draftRegulations">0</h3>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="evidence-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Regulation List</h2>
+                            <p class="evidence-card-desc">
+                                View and manage training point regulation versions.
+                            </p>
+                        </div>
+
+                        <button type="button" id="createRegulationBtn" class="btn-submit-ev">
+                            + Create Regulation
+                        </button>
+                    </div>
+
+                    <div class="ev-table-wrap">
+                        <table class="ev-table">
+                            <thead>
+                                <tr>
+                                    <th>Regulation Name</th>
+                                    <th>Academic Year</th>
+                                    <th>Semester</th>
+                                    <th>Version</th>
+                                    <th>Effective Period</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="regulationsTableBody"></tbody>
+                        </table>
+
+                        <p id="regulationsEmptyState" hidden>
+                            No regulations found.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="regulationFormSection" class="evidence-card" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="regulationFormTitle">Create New Regulation</h2>
+                            <p class="evidence-card-desc">
+                                Configure scoring criteria and assign the regulation to a semester.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="regulationForm">
+
+                        <!-- Basic Information -->
+                        <div class="regulation-form-group">
+                            <h3>1. Basic Information</h3>
+
+                            <div class="regulation-form-grid">
+                                <div class="form-field">
+                                    <label for="regulationName">Regulation Name</label>
+                                    <input
+                                        type="text"
+                                        id="regulationName"
+                                        required
+                                        placeholder="e.g. Training Point Regulation 2026"
+                                    >
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="regulationVersion">Version</label>
+                                    <input
+                                        type="text"
+                                        id="regulationVersion"
+                                        required
+                                        placeholder="e.g. 1.0"
+                                    >
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="academicYear">Academic Year</label>
+                                    <input
+                                        type="number"
+                                        id="academicYear"
+                                        min="2020"
+                                        max="2100"
+                                        value="2026"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="regulationSemester">Semester</label>
+                                    <select id="regulationSemester" required>
+                                        <option value="Spring">Spring</option>
+                                        <option value="Fall" selected>Fall</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="effectiveFrom">Effective From</label>
+                                    <input type="date" id="effectiveFrom" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="effectiveTo">Effective To</label>
+                                    <input type="date" id="effectiveTo" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scoring Criteria -->
+                        <div class="regulation-form-group">
+                            <h3>2. Scoring Criteria</h3>
+
+                            <p class="form-help-text">
+                                Configure the maximum points for each criterion.
+                                The total maximum score must not exceed 100.
+                            </p>
+
+                            <div class="regulation-criteria-list">
+
+                                <div class="criteria-row">
+                                    <label>Academic</label>
+                                    <input type="number"
+                                        id="academicMaxScore"
+                                        min="0"
+                                        max="100"
+                                        value="30"
+                                        required>
+                                    <span>points</span>
+                                </div>
+
+                                <div class="criteria-row">
+                                    <label>Volunteer</label>
+                                    <input type="number"
+                                        id="volunteerMaxScore"
+                                        min="0"
+                                        max="100"
+                                        value="25"
+                                        required>
+                                    <span>points</span>
+                                </div>
+
+                                <div class="criteria-row">
+                                    <label>Sports</label>
+                                    <input type="number"
+                                        id="sportsMaxScore"
+                                        min="0"
+                                        max="100"
+                                        value="25"
+                                        required>
+                                    <span>points</span>
+                                </div>
+
+                                <div class="criteria-row">
+                                    <label>Cultural</label>
+                                    <input type="number"
+                                        id="culturalMaxScore"
+                                        min="0"
+                                        max="100"
+                                        value="20"
+                                        required>
+                                    <span>points</span>
+                                </div>
+
+                            </div>
+
+                            <div class="criteria-total">
+                                <span>Total Maximum Score</span>
+                                <strong id="criteriaTotalScore">100 / 100</strong>
+                            </div>
+                        </div>
+
+                        <!-- Scoring Rules -->
+                        <div class="regulation-form-group">
+                            <h3>3. Scoring Rules</h3>
+
+                            <p class="form-help-text">
+                                Configure the points awarded for each valid evidence
+                                based on its criterion. The awarded points cannot exceed
+                                the maximum score of that criterion.
+                            </p>
+
+                            <div id="scoringRulesList" class="scoring-rules-list"></div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="regulation-form-actions">
+                            <button
+                                type="button"
+                                id="cancelRegulationBtn"
+                                class="btn-secondary"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="saveRegulationBtn"
+                                class="btn-secondary"
+                            >
+                                Save as Draft
+                            </button>
+
+                            <button
+                                type="button"
+                                id="releaseRegulationBtn"
+                                class="btn-submit-ev"
+                            >
+                                Release Regulation
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+
+            </div>
+
+            <!-- Accounts View - UC15 -->
+            <div id="accountsView" hidden>
+
+                <!-- Header -->
+                <header class="top-header">
+                    <div>
+                        <p class="breadcrumb">Admin Portal / Accounts</p>
+                        <h1>Account Management</h1>
+                    </div>
+
+                    <div class="student-profile">
+                        <div class="avatar">A</div>
+                        <div class="profile-info">
+                            <strong>Admin</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Overview -->
+                <section class="summary-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Accounts Overview</h2>
+                            <p>Manage user accounts and access permissions.</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-grid">
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon blue">👥</div>
+                                <span class="summary-tag">UC15</span>
+                            </div>
+                            <p class="summary-title">Total Accounts</p>
+                            <h3 id="totalAccounts">0</h3>
+                            <p class="summary-description">
+                                Registered accounts in the system
+                            </p>
+                        </article>
+
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon blue">✓</div>
+                            </div>
+                            <p class="summary-title">Active Accounts</p>
+                            <h3 id="activeAccounts">0</h3>
+                            <p class="summary-description">
+                                Accounts with active permissions
+                            </p>
+                        </article>
+
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon blue">◷</div>
+                            </div>
+                            <p class="summary-title">Pending Requests</p>
+                            <h3 id="pendingAccountRequests">0</h3>
+                            <p class="summary-description">
+                                Requests waiting for approval
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Pending Account Requests -->
+                <section class="evidence-card account-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Pending Account Requests</h2>
+                            <p class="evidence-card-desc">
+                                Review requests for Organization and Assessment Officer permissions.
+                            </p>
+                        </div>
+
+                        <span id="pendingRequestLabel" class="account-count-label">
+                            0 pending
+                        </span>
+                    </div>
+
+                    <div class="account-info-banner">
+                        <span class="account-info-icon">i</span>
+                        <p>
+                            Verify the requester's identity outside the system before approving
+                            and assigning a role.
+                        </p>
+                    </div>
+
+                    <div class="ev-table-wrap account-table-wrap">
+                        <table class="ev-table account-table">
+                            <thead>
+                                <tr>
+                                    <th>Requester</th>
+                                    <th>Username</th>
+                                    <th>Requested Role</th>
+                                    <th>Submitted Date</th>
+                                    <th>Role Assignment</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="accountRequestsTableBody"></tbody>
+                        </table>
+
+                        <p id="accountRequestsEmptyState" class="account-empty-state" hidden>
+                            No pending account requests.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Existing Accounts -->
+                <section class="evidence-card account-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Existing Accounts</h2>
+                            <p class="evidence-card-desc">
+                                View registered users and manage their system permissions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Account Filters -->
+                    <div class="account-filter-panel">
+                        <div class="account-search-wrapper">
+                            <span class="search-icon">⌕</span>
+                            <input
+                                type="text"
+                                id="accountSearchInput"
+                                placeholder="Search by name, username or user ID..."
+                                aria-label="Search accounts"
+                            >
+                        </div>
+
+                        <select id="accountRoleFilter" aria-label="Filter by role">
+                            <option value="">All Roles</option>
+                            <option value="STUDENT">Student</option>
+                            <option value="ORGANIZATION">Organization</option>
+                            <option value="FACULTY_OFFICER">Faculty Officer</option>
+                            <option value="UNIVERSITY_OFFICER">University Officer</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+
+                        <select id="accountStatusFilter" aria-label="Filter by status">
+                            <option value="">All Statuses</option>
+                            <option value="ACTIVE">Active</option>
+                            <option value="REVOKED">Revoked</option>
+                        </select>
+
+                        <button type="button" id="resetAccountFiltersBtn" class="btn-secondary">
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Accounts Table -->
+                    <div class="ev-table-wrap account-table-wrap">
+                        <table class="ev-table account-table">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Faculty</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="accountsTableBody"></tbody>
+                        </table>
+
+                        <p id="accountsEmptyState" class="account-empty-state" hidden>
+                            No accounts found.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Revoke Role Form -->
+                <section id="revokeRoleSection" class="evidence-card revoke-role-section" hidden>
+                    <div class="section-heading">
+                        <div>
+                            <h2>Revoke Role</h2>
+                            <p class="evidence-card-desc">
+                                Remove the selected account's current permissions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="revoke-account-info">
+                        <span>Selected Account</span>
+                        <strong id="revokeAccountName">-</strong>
+                        <span id="revokeAccountRole">-</span>
+                    </div>
+
+                    <form id="revokeRoleForm">
+                        <input type="hidden" id="revokeAccountId">
+
+                        <div class="form-field">
+                            <label for="revokeReason">Reason for Revocation</label>
+                            <textarea
+                                id="revokeReason"
+                                rows="3"
+                                required
+                                placeholder="Enter the reason for revoking this role..."
+                            ></textarea>
+                        </div>
+
+                        <div class="regulation-form-actions">
+                            <button
+                                type="button"
+                                id="cancelRevokeRoleBtn"
+                                class="btn-secondary"
+                            >
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="account-revoke-confirm-btn">
+                                Confirm Revocation
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <span>DRL Tracker · Admin Portal</span>
+                <span>Monitor system accountability and audit trails.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage } from "../js/auth/authGuard.js";
+        import { ROLES } from "../js/auth/authConstants.js";
+
+        protectPage(ROLES.ADMIN);
+    </script>
+
+    <script type="module" src="../js/admin/adminNavigation.js"></script>
+    <script type="module" src="../js/admin/auditController.js"></script>
+    <script type="module" src="../js/admin/regulationsController.js"></script>
+    <script type="module" src="../js/admin/accountController.js"></script>
+
+</body>
+</html>
