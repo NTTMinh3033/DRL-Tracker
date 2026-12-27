@@ -1,0 +1,774 @@
+.audit-container {
+    padding: 24px;
+}
+
+.audit-header {
+    margin-bottom: 20px;
+}
+
+.audit-table-wrapper {
+    overflow-x: auto;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.audit-table th,
+.audit-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.audit-table th {
+    background: #f1f4f8;
+}
+
+.audit-table tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+#emptyState {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+#emptyState[hidden] {
+    display: none;
+}
+
+.evidence-card .ev-table-wrap {
+    max-height: 460px;
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+}
+
+.audit-table {
+    min-width: 850px;
+}
+
+.audit-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f1f4f8;
+}
+
+
+/* ==============================
+   UC14 - Regulation Configuration
+================================ */
+
+.regulation-form-group {
+    margin-top: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.regulation-form-group h3 {
+    margin-bottom: 18px;
+}
+
+.regulation-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label,
+.criteria-row label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-field input,
+.form-field select,
+.criteria-row input {
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-help-text {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.regulation-criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+}
+
+.criteria-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 55px;
+    align-items: center;
+    gap: 12px;
+}
+
+.criteria-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 600px;
+    margin-top: 20px;
+    padding: 14px;
+    background: #f3f6fb;
+    border-radius: 8px;
+}
+
+.criteria-total strong {
+    color: #2563eb;
+}
+
+.regulation-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#scoringRulesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.scoring-rule-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 100px 40px;
+    gap: 10px;
+    align-items: center;
+}
+
+.scoring-rule-row input,
+.scoring-rule-row select {
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.remove-rule-btn {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 6px;
+    padding: 9px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .regulation-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scoring-rule-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .criteria-row {
+        grid-template-columns: 1fr 100px 50px;
+    }
+}
+
+/* Regulation status */
+
+.regulation-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.regulation-status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.regulation-status-draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.regulation-status-expired {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+/* Regulation Details Dialog */
+.regulation-details-dialog {
+    width: min(650px, 90%);
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.regulation-details-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.regulation-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.regulation-details-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.details-close-btn {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.regulation-details-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    max-height: calc(85vh - 70px);
+}
+
+.regulation-details-body h3 {
+    margin: 20px 0 10px;
+    font-size: 16px;
+    color: #1e293b;
+}
+
+.regulation-details-body h3:first-child {
+    margin-top: 0;
+}
+
+.regulation-details-body p {
+    margin: 8px 0;
+    color: #475569;
+}
+
+.regulation-details-body ul {
+    padding-left: 24px;
+    color: #475569;
+}
+
+.regulation-details-body li {
+    margin: 8px 0;
+}
+
+.view-regulation-btn {
+    padding: 6px 12px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    background: white;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.view-regulation-btn:hover {
+    background: #eff6ff;
+}
+
+.regulation-status-in-use {
+    margin-left: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.create-version-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.create-version-btn:hover {
+    background: #1d4ed8;
+}
+
+.edit-regulation-btn,
+.delete-regulation-btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.edit-regulation-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.edit-regulation-btn:hover {
+    background: #bfdbfe;
+}
+
+.delete-regulation-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-regulation-btn:hover {
+    background: #fecaca;
+}
+
+.ev-table th,
+.ev-table td {
+    vertical-align: middle;
+}
+
+.ev-table td:nth-child(6) {
+    white-space: nowrap;
+}
+
+.regulation-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.regulation-status-in-use {
+    margin-left: 6px;
+    margin-top: 0; 
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.ev-table td:last-child {
+    white-space: nowrap;
+}
+
+.regulation-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.view-regulation-btn,
+.create-version-btn,
+.edit-regulation-btn,
+.delete-regulation-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    margin: 0; 
+    cursor: pointer;
+}
+
+/* ==============================
+   UC15 - Account Management
+================================ */
+
+.account-section {
+    margin-top: 24px;
+}
+
+/* Pending request count */
+
+.account-count-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Identity verification information */
+
+.account-info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+}
+
+.account-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.account-info-banner p {
+    margin: 0;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Account filters */
+
+.account-filter-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 180px 160px auto;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.account-search-wrapper {
+    position: relative;
+    min-width: 0;
+}
+
+.account-search-wrapper .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 20px;
+}
+
+.account-search-wrapper input,
+.account-filter-panel select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.account-search-wrapper input {
+    padding-left: 40px;
+}
+
+.account-search-wrapper input:focus,
+.account-filter-panel select:focus,
+.revoke-role-section textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Account tables */
+
+.account-table-wrap {
+    max-height: 440px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+}
+
+.account-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.account-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f1f4f8;
+    white-space: nowrap;
+}
+
+.account-table th,
+.account-table td {
+    padding: 13px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.account-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.account-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.account-table td {
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.account-primary-text {
+    display: block;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.account-secondary-text {
+    display: block;
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Account role and status labels */
+
+.account-role-label,
+.account-status-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-role-label {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.account-status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.account-status-revoked {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Table action buttons */
+
+.account-approve-btn,
+.account-revoke-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.account-approve-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.account-approve-btn:hover {
+    background: #1d4ed8;
+}
+
+.account-revoke-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.account-revoke-btn:hover {
+    background: #fecaca;
+}
+
+.account-approve-btn:disabled,
+.account-revoke-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Role assignment select */
+
+.account-role-select {
+    width: 180px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* Empty states */
+
+.account-empty-state {
+    padding: 24px;
+    color: #6b7280;
+    text-align: center;
+    font-size: 14px;
+}
+
+.account-empty-state[hidden],
+.revoke-role-section[hidden] {
+    display: none;
+}
+
+/* Revoke role form */
+
+.revoke-role-section {
+    border: 1px solid #fecaca;
+}
+
+.revoke-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.revoke-account-info span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.revoke-account-info strong {
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.revoke-role-section .form-field {
+    max-width: 650px;
+}
+
+.revoke-role-section textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.account-revoke-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-revoke-confirm-btn:hover {
+    background: #b91c1c;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .account-filter-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .account-search-wrapper {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .account-filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .account-search-wrapper {
+        grid-column: auto;
+    }
+
+    .account-filter-panel button {
+        width: 100%;
+    }
+
+    .account-section .section-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .regulation-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+.account-message {
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.account-message[data-type="success"] {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.account-message[data-type="error"] {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.account-message[hidden] {
+    display: none;
+}
