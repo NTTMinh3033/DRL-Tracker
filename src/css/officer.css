@@ -219,3 +219,252 @@
         width: 100%;
     }
 }
+
+
+.exception-details {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.exception-details summary {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.exception-details-content {
+    margin-top: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.exception-details-content p {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.exception-details-content strong {
+    color: #334155;
+}
+
+.badge-upcoming {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-open {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-closed {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+.badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.student-review-records {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.student-review-records summary {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.review-record-section {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.review-record-section > strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.review-evidence-item {
+    margin-top: 7px;
+    padding: 9px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.review-evidence-item > div {
+    margin-top: 4px;
+    color: #475569;
+}
+
+.review-evidence-item a {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* UC16 Student Records Modal */
+.officer-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.officer-modal.visible {
+    display: flex;
+}
+
+.officer-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.officer-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: officerModalAppear 0.18s ease-out;
+}
+
+@keyframes officerModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.officer-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.officer-modal-header h2 {
+    margin: 0 0 5px;
+    color: #25344d;
+    font-size: 18px;
+}
+
+.officer-modal-header p {
+    margin: 0;
+    color: #7f8a9c;
+    font-size: 12px;
+}
+
+.officer-modal-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.officer-modal-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.officer-modal-body .review-record-section {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.officer-modal-body .review-record-section:last-child {
+    margin-bottom: 0;
+}
+
+.officer-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 14px 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.view-records-button {
+    margin-top: 9px;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .officer-modal {
+        padding: 10px;
+    }
+
+    .officer-modal-dialog {
+        max-height: 90vh;
+    }
+
+    .officer-modal-header,
+    .officer-modal-body,
+    .officer-modal-footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+.review-record-section {
+    margin-bottom: 18px;
+}
+
+.review-record-section > strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #25344d;
+}
+
+.review-evidence-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.review-evidence-item p {
+    margin: 8px 0;
+    color: #475569;
+    white-space: pre-wrap;
+}
+
+.review-evidence-item > div {
+    margin-top: 5px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.view-records-button {
+    margin-top: 8px;
+}

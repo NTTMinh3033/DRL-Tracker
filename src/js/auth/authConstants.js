@@ -1,4 +1,3 @@
-
 export const ROLES = {
   STUDENT: "STUDENT",
   ORGANIZATION: "ORGANIZATION",

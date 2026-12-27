@@ -119,6 +119,43 @@
             </footer>
         </main>
     </div>
+
+    <!-- Faculty Officer: Review Details Modal -->
+    <div id="facultyDetailsModal" class="officer-modal" aria-hidden="true">
+        <div class="officer-modal-backdrop" data-close-modal></div>
+
+        <div
+            class="officer-modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="facultyDetailsTitle"
+        >
+            <div class="officer-modal-header">
+                <div>
+                    <h2 id="facultyDetailsTitle">Review Details</h2>
+                    <p id="facultyDetailsSubtitle"></p>
+                </div>
+
+                <button
+                    type="button"
+                    class="officer-modal-close"
+                    id="closeFacultyDetailsModal"
+                    aria-label="Close"
+                >&times;</button>
+            </div>
+
+            <div id="facultyDetailsContent" class="officer-modal-body"></div>
+
+            <div class="officer-modal-footer">
+                <button
+                    type="button"
+                    class="officer-button neutral"
+                    id="closeFacultyDetailsButton"
+                >Close</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module" src="../js/officer/facultyOfficer.js"></script>
 </body>
 </html>

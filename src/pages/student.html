@@ -6,87 +6,10 @@
     <title>Student Dashboard | DRL Tracker</title>
     <link rel="stylesheet" href="../css/student.css">
     <style>
-        .evidence-section {
-            margin-top: 28px;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 20px;
-        }
-        .evidence-form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-top: 14px;
-        }
-        .ev-field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .ev-field.full {
-            grid-column: 1 / -1;
-        }
-        .ev-field label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #374151;
-        }
-        .ev-field input,
-        .ev-field select,
-        .ev-field textarea {
-            padding: 9px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-        }
-        .btn-submit-ev {
-            margin-top: 14px;
-            padding: 10px 18px;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-submit-ev:hover {
-            opacity: 0.92;
-        }
-        .ev-table-wrap {
-            overflow-x: auto;
-            margin-top: 20px;
-        }
-        .ev-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
-        .ev-table th,
-        .ev-table td {
-            text-align: left;
-            padding: 12px 10px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        .ev-table th {
-            background: #f9fafb;
-            font-weight: 600;
-            color: #4b5563;
-        }
-        .ev-badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        .ev-pending { background: #fef3c7; color: #92400e; }
-        .ev-approved { background: #dcfce7; color: #166534; }
-        .ev-rejected { background: #fee2e2; color: #991b1b; }
+
     </style>
 </head>
+
 <body>
     <div class="dashboard-layout">
 
@@ -103,19 +26,24 @@
             <p class="nav-label">MENU</p>
 
             <nav class="sidebar-nav">
-                <a href="./student.html" class="nav-link active">
+                <a href="student.html#dashboard" class="nav-link" data-view="dashboard">
                     <span class="nav-icon">▦</span>
                     Dashboard
                 </a>
 
-                <a href="./activities.html" class="nav-link">
+                <a href="student.html#activities" class="nav-link" data-view="activities">
                     <span class="nav-icon">⌕</span>
                     Discover Activities
                 </a>
 
-                <a href="#evidenceSection" class="nav-link">
+                <a href="student.html#evidence" class="nav-link" data-view="evidence">
                     <span class="nav-icon">✓</span>
                     Submit Evidence
+                </a>
+
+                <a href="student.html#training-points" class="nav-link" data-view="training-points">
+                    <span class="nav-icon">◉</span>
+                    Training Points
                 </a>
             </nav>
 
@@ -155,123 +83,330 @@
             </header>
 
             <!-- Summary Cards -->
-            <section class="summary-section">
-                <div class="section-heading">
-                    <div>
-                        <h2>Overview</h2>
-                        <p>Your activity summary</p>
+            <section id="dashboardView">
+                <section class="summary-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Overview</h2>
+                            <p>Your activity summary</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="summary-grid">
+                    <div class="summary-grid">
 
-                    <article class="summary-card">
-                        <div class="summary-card-top">
-                            <div class="summary-icon blue">▦</div>
-                            <span class="summary-tag">UC01</span>
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon blue">▦</div>
+                                <span class="summary-tag">UC01</span>
+                            </div>
+                            <p class="summary-title">Registered Activities</p>
+                            <h3 id="registeredCount">0</h3>
+                            <p class="summary-description">
+                                Total activities you registered for
+                            </p>
+                        </article>
+
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon green">◷</div>
+                                <span class="summary-tag">UC01</span>
+                            </div>
+                            <p class="summary-title">Upcoming Activities</p>
+                            <h3 id="upcomingCount">0</h3>
+                            <p class="summary-description">
+                                Activities that have not started
+                            </p>
+                        </article>
+
+                        <article class="summary-card">
+                            <div class="summary-card-top">
+                                <div class="summary-icon purple">⌕</div>
+                                <span class="summary-tag">Explore</span>
+                            </div>
+                            <p class="summary-title">Available Activities</p>
+                            <h3 id="availableCount">0</h3>
+                            <p class="summary-description">
+                                Activities available to discover
+                            </p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- Upcoming Activities -->
+                <section class="upcoming-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Upcoming Activities</h2>
+                            <p>Activities you have registered for</p>
                         </div>
-                        <p class="summary-title">Registered Activities</p>
-                        <h3 id="registeredCount">0</h3>
-                        <p class="summary-description">
-                            Total activities you registered for
-                        </p>
-                    </article>
 
-                    <article class="summary-card">
-                        <div class="summary-card-top">
-                            <div class="summary-icon green">◷</div>
-                            <span class="summary-tag">UC01</span>
-                        </div>
-                        <p class="summary-title">Upcoming Activities</p>
-                        <h3 id="upcomingCount">0</h3>
-                        <p class="summary-description">
-                            Activities that have not started
-                        </p>
-                    </article>
+                        <a href="student.html#activities" class="view-all-link">
+                            Discover more <span>→</span>
+                        </a>
+                    </div>
 
-                    <article class="summary-card">
-                        <div class="summary-card-top">
-                            <div class="summary-icon purple">⌕</div>
-                            <span class="summary-tag">Explore</span>
-                        </div>
-                        <p class="summary-title">Available Activities</p>
-                        <h3 id="availableCount">0</h3>
-                        <p class="summary-description">
-                            Activities available to discover
-                        </p>
-                    </article>
-
-                </div>
+                    <div id="upcomingActivities" class="upcoming-list"></div>
+                </section>
             </section>
 
-            <!-- Upcoming Activities -->
-            <section class="upcoming-section">
-                <div class="section-heading">
-                    <div>
-                        <h2>Upcoming Activities</h2>
-                        <p>Activities you have registered for</p>
-                    </div>
+            <!-- Discover Activities (UC01) -->
+            <section id="activitiesView" hidden>
 
-                    <a href="./activities.html" class="view-all-link">
-                        Discover more <span>→</span>
-                    </a>
+                <!-- Activity Tabs -->
+                <div class="activity-tabs">
+                    <button
+                        type="button"
+                        class="activity-tab active"
+                        data-tab="discover"
+                    >
+                        Discover Activities
+                    </button>
+
+                    <button
+                        type="button"
+                        class="activity-tab"
+                        data-tab="my-activities"
+                    >
+                        My Activities
+                    </button>
                 </div>
 
-                <div id="upcomingActivities" class="upcoming-list"></div>
+                <!-- Discover Activities Tab -->
+                <div id="discoverTab" class="activity-tab-content active">
+                        <section class="activities-intro">
+                            <div>
+                                <h2>Find your next experience</h2>
+                                <p>
+                                    Explore university activities, join events and
+                                    make your semester count.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="activity-filter-panel">
+                            <div class="search-wrapper">
+                                <span class="search-icon">⌕</span>
+                                <input
+                                    type="text"
+                                    id="searchInput"
+                                    placeholder="Search activities by name..."
+                                >
+                            </div>
+
+                            <div class="filter-row">
+                                <select id="organizationFilter">
+                                    <option value="">All Organizations</option>
+                                </select>
+
+                                <select id="criteriaFilter">
+                                    <option value="">All Criteria</option>
+                                    <option value="ACADEMIC">Academic</option>
+                                    <option value="VOLUNTEER">Volunteer</option>
+                                    <option value="SPORTS">Sports</option>
+                                    <option value="CULTURAL">Cultural</option>
+                                </select>
+
+                                <select id="activityStatusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="UPCOMING">Upcoming</option>
+                                    <option value="OPEN">Ongoing</option>
+                                    <option value="CLOSED">Completed</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <section class="activities-section">
+                            <div class="section-heading">
+                                <div>
+                                    <h2>Available Activities</h2>
+                                    <p>Browse activities and register to participate</p>
+                                </div>
+                            </div>
+
+                            <div id="activityList" class="activity-grid"></div>
+                        </section>                        
+                </div>
+
+                <!-- My Activities Tab -->
+                <div id="myActivitiesTab" class="activity-tab-content" hidden>
+
+                    <div class="my-activities-filters">
+                        <button type="button" data-my-filter="UPCOMING" class="active">
+                            Upcoming
+                        </button>
+
+                        <button type="button" data-my-filter="ONGOING">
+                            Ongoing
+                        </button>
+
+                        <button type="button" data-my-filter="COMPLETED">
+                            Completed
+                        </button>
+                    </div>
+
+                    <div id="myActivitiesList"></div>
+                </div>
+
             </section>
 
             <!-- Evidence Submission & Tracking (UC02) -->
-            <section id="evidenceSection" class="evidence-section">
+            <section id="evidenceView" hidden>
                 <div class="section-heading">
                     <div>
-                        <h2>Evidence Submission & Tracking (UC02)</h2>
+                        <h2>Evidence Submission &amp; Tracking (UC02)</h2>
                         <p>Submit participation proof and track approval status</p>
                     </div>
                 </div>
 
-                <form id="evidenceSubmitForm">
-                    <div class="evidence-form-grid">
-                        <div class="ev-field">
-                            <label for="evidenceActivitySelect">Select Activity *</label>
-                            <select id="evidenceActivitySelect" required>
-                                <option value="">-- Choose an activity --</option>
-                            </select>
-                        </div>
+                <div class="evidence-cards-stack">
+                    <!-- Submit Evidence -->
+                    <div class="evidence-card">
+                        <h3>Submit Evidence</h3>
+                        <p class="evidence-card-desc">Submit proof for an activity you have registered for.</p>
 
-                        <div class="ev-field">
-                            <label for="evidenceUrlInput">Evidence Link (Google Drive / URL) *</label>
-                            <input type="text" id="evidenceUrlInput" placeholder="https://drive.google.com/..." required>
-                        </div>
+                        <form id="evidenceSubmitForm">
+                            <div class="evidence-form-grid">
+                                <div class="ev-field">
+                                    <label for="evidenceActivitySelect">Select Activity</label>
+                                    <select id="evidenceActivitySelect" required>
+                                        <option value="">-- Choose an activity --</option>
+                                    </select>
+                                </div>
 
-                        <div class="ev-field">
-                            <label for="evidenceFileInput">Or Attach Proof File (Optional)</label>
-                            <input type="file" id="evidenceFileInput" accept="image/*,.pdf,.doc,.docx">
-                        </div>
+                                <div class="ev-field">
+                                    <label for="evidenceUrlInput">Evidence Link (Google Drive/URL)</label>
+                                    <input type="text" id="evidenceUrlInput" placeholder="https://drive.google.com/..." required>
+                                </div>
 
-                        <div class="ev-field full">
-                            <label for="evidenceNoteInput">Description / Note</label>
-                            <textarea id="evidenceNoteInput" rows="2" placeholder="Nhập mô tả minh chứng (VD: Ảnh check-in tại hội trường)..."></textarea>
+                                <div class="ev-field full">
+                                    <label for="evidenceNoteInput">Description / Note</label>
+                                    <textarea id="evidenceNoteInput" rows="2" placeholder="Nhập mô tả minh chứng (VD: Ảnh check-in tại hội trường)..."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit-ev">Submit Evidence</button>
+                        </form>
+                    </div>
+
+                    <!-- Submit Exceptional Activity -->
+                    <div class="evidence-card">
+                        <h3>Submit Exceptional Activity</h3>
+                        <p class="evidence-card-desc">Submit proof for an external or unlisted activity.</p>
+
+                        <form id="exceptionalEvidenceForm">
+                            <div class="evidence-form-grid">
+                                <div class="ev-field">
+                                    <label for="exceptionalActivityName">Activity Name *</label>
+                                    <input type="text" id="exceptionalActivityName" placeholder="e.g. National Hackathon 2026" required>
+                                </div>
+
+                                <div class="ev-field">
+                                    <label for="exceptionalActivityDate">Activity Date *</label>
+                                    <input type="date" id="exceptionalActivityDate" required>
+                                </div>
+
+                                <div class="ev-field">
+                                    <label for="exceptionalOrganization">Organizing Unit *</label>
+                                    <input type="text" id="exceptionalOrganization" placeholder="e.g. Faculty of IT / Youth Union" required>
+                                </div>
+
+                                <div class="ev-field">
+                                    <label for="exceptionalCriteria">Category / Criteria *</label>
+                                    <select id="exceptionalCriteria" required>
+                                        <option value="">-- Select criteria --</option>
+                                        <option value="ACADEMIC">Academic</option>
+                                        <option value="VOLUNTEER">Volunteer</option>
+                                        <option value="SPORTS">Sports</option>
+                                        <option value="CULTURAL">Cultural</option>
+                                    </select>
+                                </div>
+
+                                <div class="ev-field full">
+                                    <label for="exceptionalEvidenceUrl">Evidence Link (Google Drive/URL) *</label>
+                                    <input type="text" id="exceptionalEvidenceUrl" placeholder="https://drive.google.com/..." required>
+                                </div>
+
+                                <div class="ev-field full">
+                                    <label for="exceptionalDescription">Description / Note</label>
+                                    <textarea id="exceptionalDescription" rows="2" placeholder="Nhập mô tả minh chứng (VD: Ảnh check-in tại hội trường)..."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit-ev">Submit Exceptional Evidence</button>
+                        </form>
+                    </div>
+
+                    <!-- Submitted Evidence Table -->
+                    <div class="evidence-card">
+                        <h3>Submitted Evidence</h3>
+                        <p class="evidence-card-desc">Track approval status and organization feedback.</p>
+
+                        <div class="ev-table-wrap">
+                            <table class="ev-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Activity</th>
+                                        <th>Proof / Link</th>
+                                        <th>Note</th>
+                                        <th>Submitted At</th>
+                                        <th>Status</th>
+                                        <th>Organization Feedback</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentEvidenceTableBody"></tbody>
+                            </table>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-submit-ev">Submit Evidence</button>
-                </form>
+                    <!-- Exceptional Activity Evidence (UC02 + UC11) -->
+                    <div class="evidence-card">
+                        <h3>Exceptional Activity Evidence</h3>
+                        <p class="evidence-card-desc">
+                            Track external activities and verification results
+                            from the Faculty-level Assessment Officer.
+                        </p>
 
-                <div class="ev-table-wrap">
-                    <table class="ev-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Activity</th>
-                                <th>Proof / Link</th>
-                                <th>Note</th>
-                                <th>Submitted At</th>
-                                <th>Status</th>
-                                <th>Organization Feedback</th>
-                            </tr>
-                        </thead>
-                        <tbody id="studentEvidenceTableBody"></tbody>
-                    </table>
+                        <div class="ev-table-wrap">
+                            <table class="ev-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Activity</th>
+                                        <th>Date / Organization</th>
+                                        <th>Criteria</th>
+                                        <th>Evidence</th>
+                                        <th>Submitted At</th>
+                                        <th>Status</th>
+                                        <th>Officer Feedback</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentExceptionalEvidenceTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Training Points (UC03) -->
+            <section id="training-pointsView" class="tp-view" hidden>
+                <div class="section-heading tp-header">
+                    <div>
+                        <h2>Training Points</h2>
+                        <p>Track your training point results by semester</p>
+                    </div>
+
+                    <div class="training-points-filter tp-filter">
+                        <label for="semesterSelect">Semester</label>
+                        <select id="semesterSelect" class="tp-select"></select>
+                    </div>
+                </div>
+
+                <div id="trainingPointsContent" class="tp-content">
+                    <p class="loading-state">Loading training points...</p>
                 </div>
             </section>
 
@@ -285,5 +420,8 @@
     </div>
 
     <script type="module" src="../js/student/studentDashboard.js"></script>
+    <script type="module" src="../js/student/activities.js"></script>
+    <script type="module" src="../js/student/evidence.js"></script>
+    <script type="module" src="../js/student/trainingPoint.js"></script>
 </body>
 </html>

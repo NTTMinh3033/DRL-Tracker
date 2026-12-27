@@ -2,130 +2,56 @@ import {
     getRegistrationCount,
     isRegistered,
     registerActivity,
-    cancelRegistration
+    cancelRegistration,
+    canCancelRegistration,
+    getRegisteredActivities
 } from "./registration.js";
 
-// =========================
-// MOCK DATA
+import { getActivities, 
+        initializeSeedData
+        
+} from "../share/storage.js";
 
-export const activities = [
-    {
-        id: "ACT001",
-        name: "Ngày hội hiến máu tình nguyện",
-        description:
-            "Tham gia hoạt động hiến máu tình nguyện nhằm hỗ trợ cộng đồng và lan tỏa tinh thần nhân ái.",
-        organization: "Đoàn Hội Sinh viên",
-        criteria: ["VOLUNTEER"],
-        startTime: "2026-12-29T07:30:00",
-        endTime: "2026-12-29T11:30:00",
-        location: "HCMUS - Campus 1",
-        capacity: 100,
-        registeredCount: 65,
-        registrationDeadline: "2026-12-12T23:59:00",
-        status: "OPEN",
-    },
-    {
-        id: "ACT002",
-        name: "Workshop Định hướng nghề nghiệp IT",
-        description:
-            "Workshop chia sẻ kinh nghiệm nghề nghiệp, kỹ năng phỏng vấn và định hướng cho sinh viên ngành Công nghệ thông tin.",
-        organization: "CLB IT",
-        criteria: ["ACADEMIC"],
-        startTime: "2026-12-15T09:30:00",
-        endTime: "2026-12-15T12:00:00",
-        location: "HCMUS - Campus 1",
-        capacity: 50,
-        registeredCount: 47,
-        registrationDeadline: "2026-12-13T23:59:00",
-        status: "OPEN",
-    },
-    {
-        id: "ACT003",
-        name: "Hội thao sinh viên 2026",
-        description:
-            "Hoạt động thể thao giao lưu giữa các khoa, khuyến khích rèn luyện sức khỏe và tinh thần đồng đội.",
-        organization: "Đoàn Hội Sinh viên",
-        criteria: ["SPORTS"],
-        startTime: "2026-12-15T09:30:00",
-        endTime: "2026-12-15T12:00:00",
-        location: "Sân thể thao HCMUS",
-        capacity: 30,
-        registeredCount: 30,
-        registrationDeadline: "2026-12-13T23:59:00",
-        status: "OPEN",
-    },
-    {
-        id: "ACT004",
-        name: "Seminar Trí tuệ nhân tạo",
-        description:
-            "Seminar giới thiệu các ứng dụng AI trong học tập, nghiên cứu và phát triển phần mềm.",
-        organization: "CLB IT",
-        criteria: ["ACADEMIC"],
-        startTime: "2026-12-15T08:00:00",
-        endTime: "2026-12-15T10:00:00",
-        location: "HCMUS - Campus 1",
-        capacity: 80,
-        registeredCount: 72,
-        registrationDeadline: "2026-12-13T23:59:00",
-        status: "OPEN",
-    },
-    {
-        id: "ACT005",
-        name: "Chương trình tình nguyện mùa đông",
-        description:
-            "Chương trình tình nguyện hỗ trợ cộng đồng, tổ chức các hoạt động thiện nguyện và giao lưu.",
-        organization: "Đoàn Hội Sinh viên",
-        criteria: ["VOLUNTEER", "CULTURAL"],
-        startTime: "2026-12-15T13:30:00",
-        endTime: "2026-12-15T17:00:00",
-        location: "Khu vực TP. Hồ Chí Minh",
-        capacity: 60,
-        registeredCount: 20,
-        registrationDeadline: "2026-12-13T23:59:00",
-        status: "OPEN",
-    },
-    {
-        id: "ACT006",
-        name: "Ngày hội thể thao sức trẻ",
-        description:
-            "Hoạt động chạy bộ và các trò chơi vận động tập thể đầu học kỳ.",
-        organization: "CLB Thể thao",
-        criteria: ["SPORTS", "VOLUNTEER"],
-        startTime: "2026-11-10T07:00:00",
-        endTime: "2026-11-10T10:30:00",
-        location: "Sân thể thao HCMUS",
-        capacity: 70,
-        registeredCount: 70,
-        registrationDeadline: "2026-11-08T23:59:00",
-        status: "CLOSED",
-    },
-];
 
 // =========================
+
+const statusFilter = document.getElementById("activityStatusFilter");
+const myActivitiesList = document.getElementById("myActivitiesList");
+const myActivityFilters = document.querySelectorAll("[data-my-filter]");
+let currentMyActivityFilter = "UPCOMING";
+
+initializeSeedData();
 
 export function getAllActivities() {
-    try {
-        const raw = localStorage.getItem("drl_org_activities");
-        if (raw !== null) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-                return parsed;
-            }
-        }
-    } catch {
-        // fallback về mock mặc định
-    }
-    return activities;
+    return getActivities();
 }
 
 export function getActivityById(id) {
-    return getAllActivities().find((activity) => activity.id === id) || null;
+    return getAllActivities().find(
+        (activity) => activity.id === id
+    ) || null;
 }
+
+function getActivityStatus(activity, now = new Date()) {
+    if (activity.status !== "Approved") {
+        return "Pending Approval";
+    }
+
+    const start = new Date(activity.startTime);
+    const end = new Date(activity.endTime);
+
+    if (now < start) return "UPCOMING";
+    if (now <= end) return "OPEN";
+
+    return "CLOSED";
+}
+
 
 function searchActivities(keyword) {
     const normalizedKeyword = keyword.trim().toLowerCase();
-    const publishedActivities = getAllActivities().filter((activity) =>
-        ["OPEN", "CLOSED", "Approved"].includes(activity.status)
+
+    const publishedActivities = getAllActivities().filter(
+        (activity) => activity.status === "Approved"
     );
 
     if (!normalizedKeyword) {
@@ -158,6 +84,10 @@ const activityList = document.getElementById("activityList");
 const searchInput = document.getElementById("searchInput");
 const organizationFilter = document.getElementById("organizationFilter");
 const criteriaFilter = document.getElementById("criteriaFilter");
+// Activity tabs
+const activityTabs = document.querySelectorAll(".activity-tab");
+const discoverTab = document.getElementById("discoverTab");
+const myActivitiesTab = document.getElementById("myActivitiesTab");
 
 function renderActivities(activityData) {
     if (!activityList) return;
@@ -172,31 +102,69 @@ function renderActivities(activityData) {
     }
 
     const now = new Date();
+    const currentUserId = getCurrentUserId();
 
     activityList.innerHTML = activityData
         .map((activity) => {
+            const currentStatus = getActivityStatus(activity, now);
+
             const currentCount = getRegistrationCount(activity.id);
-            const currentUserId = getCurrentUserId();
-            const alreadyRegistered = isRegistered(currentUserId, activity.id);
+            const alreadyRegistered = isRegistered(
+                currentUserId,
+                activity.id
+            );
+
             const isFull = currentCount >= activity.capacity;
-            const isExpired = now > new Date(activity.registrationDeadline);
+
+            const deadline = new Date(activity.registrationDeadline);
+            const isExpired = now >= deadline;
+
             const availableSlots = Math.max(
                 0,
                 activity.capacity - currentCount
             );
 
+            const canCancel = alreadyRegistered &&
+                canCancelRegistration(currentUserId, activity.id, now);
+
             const canRegister =
-                (activity.status === "OPEN" || activity.status === "Approved") &&
-                !isFull &&
+                currentStatus === "UPCOMING" &&
                 !isExpired &&
+                !isFull &&
                 !alreadyRegistered;
 
             let buttonLabel = "Register";
+            let buttonDisabled = false;
 
-            if (alreadyRegistered) buttonLabel = "Cancel Registration";
-            else if (activity.status !== "OPEN" && activity.status !== "Approved") buttonLabel = "Closed";
-            else if (isExpired) buttonLabel = "Expired";
-            else if (isFull) buttonLabel = "Full";
+            if (alreadyRegistered) {
+                if (currentStatus === "CLOSED") {
+                    buttonLabel = "Completed";
+                    buttonDisabled = true;
+                } else if (currentStatus === "OPEN") {
+                    buttonLabel = "Activity in Progress";
+                    buttonDisabled = true;
+                } else if (!canCancel) {
+                    buttonLabel = "Cancellation Unavailable";
+                    buttonDisabled = true;
+                } else {
+                    buttonLabel = "Cancel Registration";
+                }
+            } else if (currentStatus === "CLOSED") {
+                buttonLabel = "Closed";
+                buttonDisabled = true;
+            } else if (currentStatus === "OPEN") {
+                buttonLabel = "Ongoing";
+                buttonDisabled = true;
+            } else if (isExpired) {
+                buttonLabel = "Expired";
+                buttonDisabled = true;
+            } else if (isFull) {
+                buttonLabel = "Full";
+                buttonDisabled = true;
+            } else if (!canRegister) {
+                buttonLabel = "Not Available";
+                buttonDisabled = true;
+            }
 
             return `
                 <div class="activity-card" data-id="${activity.id}">
@@ -206,12 +174,14 @@ function renderActivities(activityData) {
                     <div class="activity-info">
                         <p>Organization: ${activity.organization}</p>
                         <p>Location: ${activity.location}</p>
-                        <p>Criteria: ${activity.criteria.join(", ")}</p>
+                        <p>Criteria: ${activity.criteriaId || "N/A"}</p>
                     </div>
 
                     <p>Start: ${new Date(activity.startTime).toLocaleString("vi-VN")}</p>
                     <p>End: ${new Date(activity.endTime).toLocaleString("vi-VN")}</p>
-                    <p>Registration deadline: ${new Date(activity.registrationDeadline).toLocaleString("vi-VN")}</p>
+                    <p>Registration deadline: ${deadline.toLocaleString("vi-VN")}</p>
+
+                    <p>Activity status: ${currentStatus}</p>
 
                     <p class="registration-count">
                         Registered: ${currentCount} / ${activity.capacity}
@@ -227,7 +197,7 @@ function renderActivities(activityData) {
                             class="btn-register"
                             data-action="register"
                             data-id="${activity.id}"
-                            ${alreadyRegistered || canRegister ? "" : "disabled"}
+                            ${buttonDisabled ? "disabled" : ""}
                         >
                             ${buttonLabel}
                         </button>
@@ -265,6 +235,7 @@ function applyFilters() {
     const keyword = searchInput?.value ?? "";
     const selectedOrganization = organizationFilter?.value ?? "";
     const selectedCriteria = criteriaFilter?.value ?? "";
+    const selectedStatus = statusFilter?.value ?? "";
 
     let results = searchActivities(keyword);
 
@@ -276,7 +247,13 @@ function applyFilters() {
 
     if (selectedCriteria) {
         results = results.filter(
-            (activity) => activity.criteria.includes(selectedCriteria)
+            (activity) => activity.criteriaId === selectedCriteria
+        );
+    }
+
+    if (selectedStatus) {
+        results = results.filter(
+            (activity) => getActivityStatus(activity) === selectedStatus
         );
     }
 
@@ -284,7 +261,6 @@ function applyFilters() {
 }
 
 function handleRegister(activityId) {
-
     const currentUserId = getCurrentUserId();
     let result;
 
@@ -298,7 +274,150 @@ function handleRegister(activityId) {
 
     if (result.success) {
         applyFilters();
+        renderMyActivities();
     }
+}
+
+function switchActivityTab(tabName) {
+    activityTabs.forEach(tab => {
+        const isActive = tab.dataset.tab === tabName;
+        tab.classList.toggle("active", isActive);
+    });
+
+    if (tabName === "discover") {
+        discoverTab.hidden = false;
+        discoverTab.classList.add("active");
+
+        myActivitiesTab.hidden = true;
+        myActivitiesTab.classList.remove("active");
+        applyFilters();
+
+    } else if (tabName === "my-activities") {
+        discoverTab.hidden = true;
+        discoverTab.classList.remove("active");
+
+        myActivitiesTab.hidden = false;
+        myActivitiesTab.classList.add("active");
+
+        renderMyActivities();
+    }
+}
+
+function formatActivityDate(dateString) {
+    const date = new Date(dateString);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
+    return date.toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function renderMyActivities() {
+    if (!myActivitiesList) return;
+
+    const currentUserId = getCurrentUserId();
+    const now = new Date();
+    const registrations = getRegisteredActivities(currentUserId);
+    const filteredActivities = registrations
+        .map(registration => registration.activity)
+        .filter(activity => {
+            if (!activity) return false;
+
+            const status = getActivityStatus(activity, now);
+
+            // Map internal status to My Activities filter values
+            const filterStatus = {
+                UPCOMING: "UPCOMING",
+                OPEN: "ONGOING",
+                CLOSED: "COMPLETED"
+            }[status];
+
+            return filterStatus === currentMyActivityFilter;
+        });
+
+    if (filteredActivities.length === 0) {
+        const emptyMessages = {
+            UPCOMING: "You have no upcoming activities.",
+            ONGOING: "You have no ongoing activities.",
+            COMPLETED: "You have no completed activities."
+        };
+
+        myActivitiesList.innerHTML = `
+            <div class="empty-state">
+                <h3>No activities found</h3>
+                <p>${emptyMessages[currentMyActivityFilter]}</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    myActivitiesList.innerHTML = filteredActivities.map(activity => {
+        const status = getActivityStatus(activity, now);
+
+        const canCancel =
+            status === "UPCOMING" &&
+            canCancelRegistration(currentUserId, activity.id, now);
+
+        let actionLabel = "Cancellation Unavailable";
+        let actionDisabled = true;
+
+        if (status === "UPCOMING" && canCancel) {
+            actionLabel = "Cancel Registration";
+            actionDisabled = false;
+        } else if (status === "OPEN") {
+            actionLabel = "Activity in Progress";
+        } else if (status === "CLOSED") {
+            actionLabel = "Completed";
+        }
+
+        return `
+            <article class="my-activity-card">
+                <div class="my-activity-info">
+                    <h3>${activity.name}</h3>
+
+                    <p>
+                        Organization: ${activity.organization}
+                    </p>
+
+                    <p>
+                        Location: ${activity.location}
+                    </p>
+
+                    <p>
+                        Start: ${formatActivityDate(activity.startTime)}
+                    </p>
+
+                    <p>
+                        End: ${formatActivityDate(activity.endTime)}
+                    </p>
+
+                    <span class="activity-status ${status.toLowerCase()}">
+                        ${status}
+                    </span>
+                </div>
+
+                <div class="my-activity-actions">
+                    <button
+                        type="button"
+                        class="btn-cancel-registration"
+                        data-action="cancel"
+                        data-activity-id="${activity.id}"
+                        ${actionDisabled ? "disabled" : ""}
+                    >
+                        ${actionLabel}
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
 }
 
 if (activityList) {
@@ -314,11 +433,54 @@ if (activityList) {
     });
 }
 
-searchInput?.addEventListener("input", applyFilters);
-organizationFilter?.addEventListener("change", applyFilters);
-criteriaFilter?.addEventListener("change", applyFilters);
 
 if (activityList) {
     loadOrganizations();
     applyFilters();
 }
+
+searchInput?.addEventListener("input", applyFilters);
+organizationFilter?.addEventListener("change", applyFilters);
+criteriaFilter?.addEventListener("change", applyFilters);
+statusFilter?.addEventListener("change", applyFilters);
+
+myActivitiesList?.addEventListener("click", event => {
+    const button = event.target.closest(
+        '[data-action="cancel"]'
+    );
+
+    if (!button || button.disabled) return;
+
+    const activityId = button.dataset.activityId;
+
+    handleRegister(activityId);
+});
+
+// My Activities filters
+myActivityFilters.forEach(filter => {
+    filter.addEventListener("click", () => {
+        currentMyActivityFilter = filter.dataset.myFilter;
+
+        myActivityFilters.forEach(button => {
+            button.classList.toggle("active", button === filter);
+        });
+
+        renderMyActivities();
+    });
+});
+
+// Activity tab navigation
+activityTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        switchActivityTab(tab.dataset.tab);
+    });
+});
+
+// Refresh activity status every minute
+setInterval(() => {
+    applyFilters();
+
+    if (!myActivitiesTab.hidden) {
+        renderMyActivities();
+    }
+}, 60 * 1000);
